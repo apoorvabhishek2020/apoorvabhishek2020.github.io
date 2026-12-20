@@ -3,26 +3,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apoorv Abhishek - Portfolio</title>
+    <title>Apoorv Abhishek — Senior Software Engineer (SDE-3)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
     <style>
         :root {
-            --primary-blue: #0f3a82;
-            --accent-orange: #e56a29;
-            --text-dark: #333333;
-            --text-light: #666666;
-            --bullet-color: #000000;
+            --primary-blue: #0c2d6b;
+            --primary-blue-soft: #eef3fb;
+            --accent-orange: #d95816;
+            --text-ink: #111827;
+            --text-body: #1f2937;
+            --text-muted: #4b5563;
+            --border-light: #d1d9e6;
+            --surface-page: #f1f5f9;
+            --surface-card: #ffffff;
+            --surface-subtle: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            text-rendering: optimizeLegibility;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.4;
-            color: var(--text-dark);
-            max-width: 950px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-body);
+            margin: 0;
+            padding: 20px 20px 36px 20px;
+            background-color: var(--surface-page);
+        }
+
+        /* Subtle Top Action Bar (Outside Resume Sheet, Hidden on Print) */
+        .top-actions {
+            max-width: 960px;
+            margin: 0 auto 12px auto;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            background-color: var(--surface-card);
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+            transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .download-btn i {
+            color: var(--accent-orange);
+            font-size: 13.5px;
+        }
+
+        .download-btn:hover {
+            background-color: var(--primary-blue-soft);
+            border-color: #b4c5e4;
+            box-shadow: 0 2px 6px rgba(12, 45, 107, 0.1);
+        }
+
+        .download-btn:active {
+            transform: translateY(1px);
+        }
+
+        .resume-sheet {
+            max-width: 960px;
             margin: 0 auto;
-            padding: 40px;
-            background-color: #ffffff;
+            padding: 42px 48px 46px 48px;
+            background-color: var(--surface-card);
+            border-radius: 10px;
+            border-top: 5px solid var(--primary-blue);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
         }
 
         /* Header */
@@ -30,7 +96,15 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 25px;
+            gap: 28px;
+            margin-bottom: 26px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        .header-left {
+            flex: 1;
+            min-width: 0;
         }
 
         .header-left h1 {
@@ -38,476 +112,778 @@
             font-size: 36px;
             font-weight: 800;
             margin: 0;
-            letter-spacing: 0.5px;
+            letter-spacing: -0.4px;
+            line-height: 1.12;
             text-transform: uppercase;
         }
 
         .header-left h2 {
             color: var(--accent-orange);
-            font-size: 16px;
+            font-size: 16.5px;
             font-weight: 700;
-            margin: 5px 0 12px 0;
+            margin: 7px 0 14px 0;
+            line-height: 1.35;
+            letter-spacing: -0.1px;
         }
 
         .contact-info {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px 15px;
-            font-size: 12px;
+            gap: 8px 18px;
+            font-size: 13.8px;
             font-weight: 600;
-            color: var(--text-dark);
+            color: var(--text-ink);
+        }
+
+        .contact-info span {
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
         }
 
         .contact-info a {
             text-decoration: none;
-            color: var(--text-dark);
+            color: var(--text-ink);
+            transition: color 0.15s ease;
+        }
+
+        .contact-info a:hover {
+            color: var(--primary-blue);
+            text-decoration: underline;
         }
 
         .contact-info i {
             color: var(--accent-orange);
-            margin-right: 3px;
-            font-size: 13px;
+            margin-right: 6px;
+            font-size: 13.5px;
+            width: 14px;
+            text-align: center;
         }
 
         .profile-pic {
-            width: 125px;
-            height: 125px;
+            width: 122px;
+            height: 122px;
             border-radius: 50%;
             object-fit: cover;
+            border: 3px solid var(--primary-blue-soft);
+            box-shadow: 0 4px 12px rgba(12, 45, 107, 0.14);
+            flex-shrink: 0;
         }
 
-        /* Section Titles */
+        /* Sections */
+        section {
+            margin-bottom: 26px;
+        }
+
+        section:last-child {
+            margin-bottom: 0;
+        }
+
         h3.section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             color: var(--primary-blue);
-            font-size: 18px;
+            font-size: 16.5px;
             font-weight: 800;
-            margin: 20px 0 10px 0;
+            margin: 0 0 14px 0;
+            padding-bottom: 6px;
+            border-bottom: 2px solid var(--border-light);
             text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        h3.section-header::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 16px;
+            background-color: var(--accent-orange);
+            border-radius: 2px;
+            flex-shrink: 0;
         }
 
         .summary-box {
-            font-size: 13px;
-            text-align: justify;
-            margin-bottom: 20px;
-            color: var(--text-dark);
+            font-size: 14.8px;
+            line-height: 1.65;
+            margin: 0;
+            color: var(--text-body);
+        }
+
+        .summary-box strong,
+        li strong {
+            color: var(--text-ink);
+            font-weight: 700;
         }
 
         /* Skills */
+        .skill-group {
+            margin-bottom: 13px;
+        }
+
+        .skill-group:last-child {
+            margin-bottom: 0;
+        }
+
         .skill-category {
             color: var(--accent-orange);
-            font-weight: 600;
-            margin: 10px 0 8px 0;
-            font-size: 14px;
+            font-weight: 700;
+            margin: 0 0 7px 0;
+            font-size: 13.8px;
+            letter-spacing: 0.2px;
         }
+
         .pill-container {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 12px;
-        }
-        .pill {
-            border: 1px solid #bcbcbc;
-            padding: 5px 12px;
-            border-radius: 2px;
-            font-size: 13px;
-            font-weight: 600;
-            background-color: #ffffff;
-            color: var(--text-dark);
         }
 
-        /* Layout for Experience & Education */
+        .pill {
+            border: 1px solid #cbd5e1;
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-size: 13.4px;
+            font-weight: 600;
+            background-color: var(--surface-subtle);
+            color: var(--text-ink);
+            line-height: 1.35;
+        }
+
+        /* Experience & Education Timeline */
         .timeline-row {
             display: flex;
-            margin-bottom: 20px;
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .timeline-row:last-child {
+            margin-bottom: 0;
         }
 
         .timeline-date {
-            min-width: 140px;
-            font-size: 12px;
+            min-width: 152px;
+            width: 152px;
+            flex-shrink: 0;
+            font-size: 13.5px;
             color: var(--primary-blue);
             font-weight: 700;
-        }
-        .timeline-date span {
-            display: block;
-            color: var(--text-light);
-            font-weight: normal;
-            margin-top: 4px;
+            padding-top: 2px;
         }
 
-        .timeline-dot {
-            margin: 0 15px;
-            font-size: 18px;
-            line-height: 1;
-            color: var(--bullet-color);
+        .timeline-date span {
+            display: block;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-top: 3px;
+            font-size: 12.8px;
+        }
+
+        .timeline-track {
+            position: relative;
+            width: 28px;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .timeline-track::before {
+            content: "";
+            position: absolute;
+            top: 7px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--accent-orange);
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 0 2px var(--primary-blue);
+            z-index: 1;
+        }
+
+        .timeline-track::after {
+            content: "";
+            position: absolute;
+            top: 21px;
+            bottom: -18px;
+            width: 2px;
+            background-color: var(--border-light);
+        }
+
+        .timeline-row:last-child .timeline-track::after {
+            display: none;
         }
 
         .timeline-content {
             flex: 1;
+            min-width: 0;
+            padding-left: 8px;
         }
+
         .timeline-content h4 {
             margin: 0;
             color: var(--primary-blue);
-            font-size: 16px;
-            font-weight: 600;
+            font-size: 16.5px;
+            font-weight: 700;
+            line-height: 1.3;
         }
+
+        .timeline-content .role-sub {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 13.8px;
+        }
+
         .timeline-content .org {
             color: var(--accent-orange);
             font-weight: 700;
-            font-size: 14px;
-            margin-bottom: 8px;
+            font-size: 14.8px;
+            margin: 2px 0 10px 0;
+        }
+
+        .timeline-content .org-edu {
+            color: var(--accent-orange);
+            font-weight: 600;
+            font-size: 14.8px;
+            margin: 3px 0 0 0;
         }
 
         ul {
             margin: 0;
-            padding-left: 15px;
+            padding-left: 18px;
         }
+
         li {
-            font-size: 12.5px;
-            margin-bottom: 4px;
-            text-align: justify;
-            color: var(--text-dark);
+            font-size: 14.4px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+            color: var(--text-body);
         }
 
-        /* Interests & Achievements Grid */
-        .info-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px 30px;
-            margin-top: 10px;
-        }
-
-        .info-item {
-            position: relative;
-            padding-left: 28px;
-        }
-
-        .info-item i {
-            position: absolute;
-            left: 0;
-            top: 2px;
-            color: var(--accent-orange);
-            font-size: 16px;
-        }
-
-        .info-item h5 {
+        li::marker {
             color: var(--primary-blue);
-            margin: 0 0 4px 0;
-            font-size: 14px;
-            font-weight: 700;
-        }
-        .info-item p {
-            font-size: 12.5px;
-            margin: 0;
-            color: var(--text-dark);
-            text-align: justify;
         }
 
-        /* Certifications Grid */
+        li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Certifications Grid — Uniform Executive Cards */
         .cert-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 15px 10px;
-            margin-top: 10px;
-        }
-        .cert-item {
-            color: var(--accent-orange);
-            font-size: 13px;
-            font-weight: 700;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px 12px;
         }
 
-        /* Projects Section */
-        .project-block {
-            margin-bottom: 20px;
-        }
-        .project-title {
-            color: var(--primary-blue);
-            margin: 0 0 5px 0;
-            font-size: 16px;
-            font-weight: 600;
-        }
-        .project-meta {
-            font-size: 12px;
-            color: var(--text-light);
-            margin-bottom: 8px;
+        .cert-item {
             display: flex;
             align-items: center;
-            gap: 15px;
-        }
-        .project-meta i {
-            margin-right: 4px;
-        }
-        .project-skills {
-            font-size: 12.5px;
-            margin-top: 8px;
-            font-weight: 600;
-            color: var(--text-dark);
+            gap: 9px;
+            padding: 9px 12px;
+            background-color: var(--surface-subtle);
+            border: 1px solid var(--border-light);
+            border-left: 3px solid var(--accent-orange);
+            border-radius: 6px;
+            color: var(--primary-blue);
+            font-size: 13.4px;
+            font-weight: 700;
+            line-height: 1.35;
         }
 
-        /* --- MOBILE RESPONSIVENESS (Media Queries) --- */
-        @media (max-width: 768px) {
+        .cert-item i {
+            color: var(--accent-orange);
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        /* --- TABLET RESPONSIVENESS (SCREEN ONLY) --- */
+        @media screen and (max-width: 900px) {
             body {
-                padding: 20px 15px;
+                padding: 14px 14px 24px 14px;
+            }
+
+            .resume-sheet {
+                padding: 30px 26px;
+            }
+
+            .cert-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* --- MOBILE RESPONSIVENESS (SCREEN ONLY) --- */
+        @media screen and (max-width: 720px) {
+            body {
+                padding: 0;
+                background-color: var(--surface-card);
+                border-top: 5px solid var(--primary-blue);
+                font-size: 14.5px;
+            }
+
+            .top-actions {
+                margin: 0;
+                padding: 12px 18px 0 18px;
+            }
+
+            .download-btn {
+                padding: 6px 12px;
+                font-size: 12.5px;
+                background-color: var(--surface-subtle);
+            }
+
+            .resume-sheet {
+                padding: 14px 18px 32px 18px;
+                border-radius: 0;
+                border-top: none;
+                box-shadow: none;
             }
 
             header {
-                flex-direction: column-reverse; /* Puts image on top */
+                flex-direction: column-reverse;
                 text-align: center;
-                gap: 15px;
+                gap: 14px;
+                padding-bottom: 18px;
             }
 
             .header-left h1 {
-                font-size: 28px;
+                font-size: 27px;
+            }
+
+            .header-left h2 {
+                font-size: 15px;
             }
 
             .contact-info {
                 justify-content: center;
-                flex-direction: column;
-                align-items: center;
-                gap: 8px;
+                gap: 8px 14px;
+                font-size: 13.5px;
+            }
+
+            .profile-pic {
+                width: 106px;
+                height: 106px;
             }
 
             .timeline-row {
                 flex-direction: column;
             }
 
-            .timeline-dot {
-                display: none; /* Hide the dot on mobile to save space */
+            .timeline-track {
+                display: none;
+            }
+
+            .timeline-content {
+                padding-left: 0;
             }
 
             .timeline-date {
-                margin-bottom: 8px;
+                width: auto;
+                min-width: 0;
+                margin-bottom: 4px;
+                font-size: 13px;
             }
 
             .timeline-date span {
-                display: inline; /* Keep location on the same line as date */
+                display: inline;
             }
 
             .timeline-date span::before {
-                content: " | ";
+                content: " · ";
             }
 
-            .info-grid {
-                grid-template-columns: 1fr; /* 1 column instead of 2 */
-            }
-
-            .cert-grid {
-                grid-template-columns: 1fr; /* 1 column instead of 3 */
-            }
-
-            .project-meta {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 5px;
+            li {
+                font-size: 14px;
+                line-height: 1.55;
             }
         }
 
+        @media screen and (max-width: 520px) {
+            .cert-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* --- BALANCED FULL-PAGE A4 PRINT (CRISP, READABLE, ZERO WASTED SPACE) --- */
+        @page {
+            size: A4 portrait;
+            margin: 12mm 13.5mm;
+        }
+
         @media print {
-            body { padding: 0; margin: 0 auto; width: 100%; }
-            .profile-pic { display: none; }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .top-actions {
+                display: none !important;
+            }
+
+            html, body {
+                height: auto;
+                background-color: #ffffff;
+                border-top: none !important;
+                margin: 0;
+                padding: 0;
+                font-size: 8.5pt;
+                line-height: 1.41;
+                color: #1f2937;
+            }
+
+            .resume-sheet {
+                max-width: none;
+                width: 100%;
+                padding: 0;
+                margin: 0;
+                border-radius: 0;
+                border-top: none;
+                box-shadow: none;
+            }
+
+            header {
+                display: block;
+                text-align: left;
+                margin-bottom: 9.5pt;
+                padding-bottom: 6.5pt;
+                border-bottom: 1.6pt solid var(--primary-blue);
+            }
+
+            .profile-pic {
+                display: none;
+            }
+
+            .header-left h1 {
+                font-size: 18pt;
+                letter-spacing: -0.2px;
+                line-height: 1.08;
+            }
+
+            .header-left h2 {
+                font-size: 9.4pt;
+                margin: 2.5pt 0 5pt 0;
+                line-height: 1.22;
+            }
+
+            .contact-info {
+                display: flex;
+                flex-wrap: nowrap;
+                justify-content: flex-start;
+                gap: 0 9pt;
+                font-size: 7.45pt;
+                font-weight: 500;
+                color: #111827;
+            }
+
+            .contact-info i {
+                font-size: 7.2pt;
+                margin-right: 3pt;
+                width: auto;
+            }
+
+            section {
+                margin-bottom: 10pt;
+            }
+
+            section:last-child {
+                margin-bottom: 0;
+            }
+
+            h3.section-header {
+                font-size: 9.2pt;
+                gap: 5.5pt;
+                margin: 0 0 5pt 0;
+                padding-bottom: 2pt;
+                border-bottom: 1pt solid #cbd5e1;
+                letter-spacing: 0.45px;
+                break-after: avoid;
+                page-break-after: avoid;
+            }
+
+            h3.section-header::before {
+                width: 2.5pt;
+                height: 9.2pt;
+            }
+
+            .summary-box {
+                font-size: 8.45pt;
+                line-height: 1.42;
+                color: #1f2937;
+            }
+
+            /* Clean Inline Skills in Print */
+            .skill-group {
+                display: flex;
+                align-items: baseline;
+                gap: 7pt;
+                margin-bottom: 3pt;
+            }
+
+            .skill-group:last-child {
+                margin-bottom: 0;
+            }
+
+            .skill-category {
+                font-size: 8.1pt;
+                min-width: 100pt;
+                width: 100pt;
+                flex-shrink: 0;
+                margin: 0;
+            }
+
+            .pill-container {
+                display: block;
+                gap: 0;
+                line-height: 1.4;
+            }
+
+            .pill {
+                display: inline;
+                border: none;
+                background: none;
+                padding: 0;
+                border-radius: 0;
+                font-size: 8.15pt;
+                font-weight: 500;
+                color: #1f2937;
+                line-height: 1.4;
+            }
+
+            .pill:not(:last-child)::after {
+                content: "\00a0· ";
+                color: var(--accent-orange);
+                font-weight: 700;
+            }
+
+            /* Full-Width Experience & Education in Print */
+            .timeline-row {
+                display: block;
+                position: relative;
+                margin-bottom: 9pt;
+            }
+
+            .timeline-row:last-child {
+                margin-bottom: 0;
+            }
+
+            .timeline-track {
+                display: none;
+            }
+
+            .timeline-date {
+                position: absolute;
+                top: 0;
+                right: 0;
+                width: auto;
+                min-width: 0;
+                text-align: right;
+                font-size: 8.15pt;
+                line-height: 1.25;
+                padding-top: 0.5pt;
+            }
+
+            .timeline-date span {
+                display: block;
+                font-size: 7.6pt;
+                margin-top: 0.5pt;
+                color: #4b5563;
+            }
+
+            .timeline-content {
+                padding-left: 0;
+            }
+
+            .timeline-content h4 {
+                font-size: 9.6pt;
+                line-height: 1.22;
+                padding-right: 105pt;
+            }
+
+            .timeline-content .role-sub {
+                font-size: 8.15pt;
+                color: #4b5563;
+            }
+
+            .timeline-content .org,
+            .timeline-content .org-edu {
+                font-size: 8.6pt;
+                margin: 1pt 0 4pt 0;
+                padding-right: 105pt;
+            }
+
+            .timeline-content .org-edu {
+                margin-bottom: 0;
+            }
+
+            ul {
+                padding-left: 12pt;
+            }
+
+            li {
+                font-size: 8.45pt;
+                line-height: 1.41;
+                margin-bottom: 3.8pt;
+                color: #1f2937;
+            }
+
+            /* 2-Column Single-Line Certifications in Print */
+            .cert-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 4.5pt 14pt;
+            }
+
+            .cert-item {
+                align-items: center;
+                padding: 0;
+                border: none;
+                border-radius: 0;
+                background: none;
+                font-size: 8.25pt;
+                font-weight: 600;
+                line-height: 1.28;
+                gap: 5.5pt;
+                color: var(--primary-blue);
+                white-space: nowrap;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .cert-item i {
+                font-size: 7.8pt;
+                margin-top: 0;
+            }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="header-left">
-            <h1>APOORV ABHISHEK</h1>
-            <h2>Software Development Engineer - 3 | Python Backend | DevSecOps</h2>
-            <div class="contact-info">
-                <span><i class="fa-solid fa-phone"></i> <a href="tel:+918989143106">+91-8989143106</a></span>
-                <span><i class="fa-solid fa-at"></i> <a href="mailto:apoorvabhishek2010@gmail.com">apoorvabhishek2010@gmail.com</a></span>
-                <span><i class="fa-solid fa-link"></i> <a href="https://www.linkedin.com/in/apoorvabhishek">www.linkedin.com/in/apoorvabhishek</a></span>
-                <span><i class="fa-solid fa-link"></i> <a href="https://www.apoorvabhishek.com/">https://www.apoorvabhishek.com/</a></span>
-                <span><i class="fa-solid fa-location-dot"></i> Bengaluru, India</span>
-            </div>
-        </div>
-        <img src="apoorv-pic.jpeg" alt="Apoorv Abhishek" class="profile-pic">
-    </header>
+    <div class="top-actions">
+        <button type="button" class="download-btn" onclick="window.print()" aria-label="Download Resume as PDF">
+            <i class="fa-solid fa-file-arrow-down"></i>
+            <span>Download PDF</span>
+        </button>
+    </div>
 
-    <section>
-        <h3 class="section-header">Summary</h3>
-        <p class="summary-box">
-            Results-driven Python Backend Engineer with around 9 years of experience designing and delivering scalable, high-performance software solutions. Expert in architecting robust backend systems and championing DevSecOps best practices to ensure secure, reliable, and efficient software delivery. Proven ability to bridge development and operations, streamline CI/CD pipelines, and foster collaborative, high-performing teams. Passionate about leveraging Generative AI and LLM orchestration to automate, optimize, and innovate development processes, driving continuous improvement and future-ready solutions. Eager to contribute to forward-thinking teams and tackle complex technical challenges.
-        </p>
-    </section>
+    <main class="resume-sheet">
+        <header>
+            <div class="header-left">
+                <h1>APOORV ABHISHEK</h1>
+                <h2>Senior Software Engineer (SDE-3) | Backend &amp; Security Platform | Python &amp; Agentic AI</h2>
+                <div class="contact-info">
+                    <span><i class="fa-solid fa-phone"></i> <a href="tel:+918989143106">+91-8989143106</a></span>
+                    <span><i class="fa-solid fa-envelope"></i> <a href="mailto:apoorvabhishek2010@gmail.com">apoorvabhishek2010@gmail.com</a></span>
+                    <span><i class="fa-brands fa-linkedin"></i> <a href="https://www.linkedin.com/in/apoorvabhishek" target="_blank" rel="noopener noreferrer">linkedin.com/in/apoorvabhishek</a></span>
+                    <span><i class="fa-solid fa-globe"></i> <a href="https://www.apoorvabhishek.com/" target="_blank" rel="noopener noreferrer">apoorvabhishek.com</a></span>
+                    <span><i class="fa-solid fa-location-dot"></i> Bengaluru, India</span>
+                </div>
+            </div>
+            <img src="apoorv-pic.jpeg" alt="Apoorv Abhishek" class="profile-pic">
+        </header>
 
-    <section>
-        <h3 class="section-header">Skills</h3>
-        <div class="skill-category">Core - Competencies</div>
-        <div class="pill-container">
-            <span class="pill">Python (FastAPI, Flask, Django)</span>
-            <span class="pill">REST API Design & Microservices Architecture</span>
-            <span class="pill">System Design</span>
-            <span class="pill">DevSecOps & Secure SDLC</span>
-            <span class="pill">OOP</span>
-            <span class="pill">Data Structures & Algorithms</span>
-        </div>
-        <div class="skill-category">Technology Expertise</div>
-        <div class="pill-container">
-            <span class="pill">Docker</span>
-            <span class="pill">Kubernetes</span>
-            <span class="pill">Azure Cloud</span>
-            <span class="pill">OpenShift</span>
-            <span class="pill">Linux</span>
-            <span class="pill">RDBMS</span>
-            <span class="pill">Applied AI (LangChain, Vector DBs, RAG Architecture)</span>
-        </div>
-    </section>
+        <section>
+            <h3 class="section-header">Summary</h3>
+            <p class="summary-box">
+                Senior Software Engineer (SDE-3) with <strong>9.5+ years of experience</strong> building high-availability <strong>Python microservices</strong>, cloud-native developer platforms, and automated <strong>CI/CD security systems</strong> across <strong>Azure, Kubernetes, and OpenShift</strong>. Proven track record leading cross-geo platform initiatives across <strong>India and Nice, France</strong>, enforcing strict engineering quality standards, and deploying production <strong>GenAI / Agentic AI</strong> workflows for vulnerability auto-triaging and SDLC governance.
+            </p>
+        </section>
 
-    <section>
-        <h3 class="section-header">Experience</h3>
+        <section>
+            <h3 class="section-header">Skills</h3>
+            <div class="skill-group">
+                <div class="skill-category">Backend &amp; Architecture</div>
+                <div class="pill-container">
+                    <span class="pill">Python (FastAPI, Pydantic, Django, Flask)</span>
+                    <span class="pill">REST APIs &amp; WebSockets</span>
+                    <span class="pill">Microservices</span>
+                    <span class="pill">Hexagonal Architecture</span>
+                    <span class="pill">AsyncIO</span>
+                </div>
+            </div>
+            <div class="skill-group">
+                <div class="skill-category">Cloud, Data &amp; Platform</div>
+                <div class="pill-container">
+                    <span class="pill">Microsoft Azure</span>
+                    <span class="pill">Kubernetes</span>
+                    <span class="pill">OpenShift</span>
+                    <span class="pill">Docker &amp; Podman</span>
+                    <span class="pill">PostgreSQL</span>
+                    <span class="pill">GitHub Actions</span>
+                    <span class="pill">Linux</span>
+                </div>
+            </div>
+            <div class="skill-group">
+                <div class="skill-category">Security &amp; Agentic AI</div>
+                <div class="pill-container">
+                    <span class="pill">Secure SDLC &amp; CI/CD Gates</span>
+                    <span class="pill">SAST / DAST / SCA (Fortify, Qualys, BlackDuck)</span>
+                    <span class="pill">Container Security (CrowdStrike Falcon, RHACS)</span>
+                    <span class="pill">Agentic AI &amp; MCP</span>
+                    <span class="pill">RAG &amp; Vector DBs (LangChain)</span>
+                </div>
+            </div>
+        </section>
 
-        <div class="timeline-row">
-            <div class="timeline-date">03/2022 - Present <span>Bengaluru, India</span></div>
-            <div class="timeline-dot">•</div>
-            <div class="timeline-content">
-                <h4>Software Development Engineer - 3</h4>
-                <div class="org">Amadeus</div>
-                <ul>
-                    <li>Led an enterprise <strong>Secure Development Lifecycle (SDL)</strong> transformation, orchestrating automated <strong>SAST (Fortify)</strong>, <strong>DAST (Qualys)</strong>, <strong>SCA (BlackDuck)</strong>, <strong>Container Security (Prisma, RHACS)</strong>, and <strong>Secret Scanning</strong> across CI/CD pipelines and developer workflows.</li>
-                    <li>Designed and built high-performance Python microservices (FastAPI, Flask) deployed on <strong>Azure Cloud</strong> and <strong>Kubernetes/OpenShift</strong>, implementing strict typing, robust secrets management, and near 100% test coverage.</li>
-                    <li>Automated <strong>CI/CD security integration</strong> with secure-by-default templates and <strong>automated PR quality gates</strong>, enforcing security standards across hundreds of developers without slowing release velocity.</li>
-                    <li>Championed rigorous <strong>Pull Request (PR) and secure code reviews</strong> across teams, mentoring developers on secure coding patterns, security guidelines, and remediating vulnerabilities before merge.</li>
-                    <li>Pioneered <strong>AI-driven vulnerability remediation</strong> and intelligent triage using <strong>GenAI and RAG paradigms</strong>, auto-prioritizing findings and providing actionable fixes directly to engineering teams.</li>
-                    <li>Collaborated internationally with cross-site teams, including an <strong>on-site engagement in Nice, France</strong>, to accelerate project delivery and foster global teamwork.</li>
-                    <li>Developed an advanced reporting and priority optimization tool for an internal service management platform, delivering multi-format analytics (pie charts, histograms) and a custom Priority Score system based on SLA and business criteria.</li>
-                    <li>Enabled substantial cost savings and improved resource allocation by empowering managers with actionable insights and precise ticket prioritization using Python (Django) and Docker.</li>
-                </ul>
-            </div>
-        </div>
+        <section>
+            <h3 class="section-header">Experience</h3>
 
-        <div class="timeline-row">
-            <div class="timeline-date">07/2017 - 03&#8203;/2022 <span>Mysuru, India</span></div>
-            <div class="timeline-dot">•</div>
-            <div class="timeline-content">
-                <h4>Technology Analyst / Senior System Engineer / System Engineer</h4>
-                <div class="org">Infosys</div>
-                <ul>
-                    <li>Delivered end-to-end solutions across multiple roles, progressing from System Engineer to Technology Analyst over nearly 5 years.</li>
-                    <li>Led and contributed to Python projects involving Flask REST APIs, Flask Admin, OOP, Angular UI, and integration with OpenTSDB, Kafka, NiFi, and Phoenix DB.</li>
-                    <li>Designed and implemented a system for unstructured data classification using Python, Flask, Pandas, Machine Learning, MongoDB, and Oracle DB, enabling efficient file categorization and retrieval for end users.</li>
-                    <li>Automated manual processes to boost productivity for both team and clients, leveraging Python, Machine Learning, C#, ASP.Net MVC, SQL Server, and DevOps tools (Automation Anywhere, Ansible, Splunk).</li>
-                    <li>Developed Outlook plugins, Coded UI solutions, and gained hands-on experience with ServiceNow for ITIL-based service, incident, change, and problem management.</li>
-                    <li>Acted as a consultant in the ITIL COE team for a major oil client, managing global critical applications and engaging in direct client communications.</li>
-                    <li>Recognized with the <strong>Most Valuable Player (MVP) Award (FY 19-20)</strong>, Infosys Insta Award for innovation and automation, and multiple client and management appreciations for dedication and results.</li>
-                </ul>
+            <div class="timeline-row">
+                <div class="timeline-date">03/2022 – Present <span>Bengaluru, India</span></div>
+                <div class="timeline-track" aria-hidden="true"></div>
+                <div class="timeline-content">
+                    <h4>Software Development Engineer - 3 (SDE-3) <span class="role-sub">(Promoted from SDE-2)</span></h4>
+                    <div class="org">Amadeus</div>
+                    <ul>
+                        <li><strong>Enterprise SDL &amp; CI/CD Security Platform:</strong> Architected automated <strong>GitHub Actions</strong> security workflows and PR quality gates enforcing mandatory org-wide <strong>Secret Scanning</strong> alongside <strong>SAST (Fortify)</strong>, <strong>DAST (Qualys)</strong>, <strong>SCA (BlackDuck)</strong>, and <strong>Container Security (CrowdStrike Falcon, RHACS)</strong> across <strong>PCI-DSS-compliant</strong> enterprise repositories without slowing release velocity.</li>
+                        <li><strong>Cloud-Native Backend Microservices:</strong> Designed and deployed high-availability <strong>Python (FastAPI, Pydantic, Flask)</strong> services backed by <strong>PostgreSQL</strong> on <strong>Azure Cloud</strong> and <strong>Kubernetes / OpenShift (Docker, Podman)</strong>, enforcing <strong>Hexagonal Architecture</strong>, runtime schema validation, automated secrets management, strict typing, and near-100% test coverage.</li>
+                        <li><strong>AI-Driven Vulnerability Auto-Triaging:</strong> Engineered <strong>GenAI &amp; RAG-powered auto-triaging</strong> workflows that correlate <strong>SAST/SCA</strong> scan findings with repository context to classify severity, filter noise, and surface actionable remediation guidance directly for engineering teams.</li>
+                        <li><strong>Cross-Geo Technical Leadership:</strong> Served as India engineering lead partnering with platform teams in <strong>Nice, France</strong> (including on-site delivery); mentored <strong>10 engineers</strong> and drove architecture and secure PR reviews across a <strong>12-member team</strong>, enforcing coding standards, secure design patterns, and automated quality gates <em>(Consistent Outstanding Performer &amp; Employee of the Quarter)</em>.</li>
+                        <li><strong>Service Management Analytics &amp; Priority Engine (03/2022 – 12/2023):</strong> Engineered a containerized reporting and ticket-prioritization platform (<strong>Python, Django, DRF, WebSockets, Docker</strong>) featuring multi-dimensional filtering, interactive analytics, and a custom <strong>SLA-weighted Priority Score algorithm</strong> to automate incident triage and optimize engineering resource allocation.</li>
+                    </ul>
+                </div>
             </div>
-        </div>
-    </section>
 
-    <section>
-        <h3 class="section-header">Education</h3>
-        <div class="timeline-row">
-            <div class="timeline-date">08/2013 - 06/2017 <span>Guna, India</span></div>
-            <div class="timeline-dot">•</div>
-            <div class="timeline-content">
-                <h4>B.Tech in Computer Science & Engineering</h4>
-                <div class="org" style="color: var(--accent-orange); font-weight: normal;">Jaypee University of Engineering and Technology</div>
-                <p style="font-size: 12.5px; margin: 4px 0; color: var(--text-light);">GPA <strong style="color: var(--accent-orange);">7.2</strong> / 10</p>
+            <div class="timeline-row">
+                <div class="timeline-date">07/2017 – 03/2022 <span>Mysuru, India</span></div>
+                <div class="timeline-track" aria-hidden="true"></div>
+                <div class="timeline-content">
+                    <h4>Technology Analyst <span class="role-sub">(Promoted from System Engineer)</span></h4>
+                    <div class="org">Infosys</div>
+                    <ul>
+                        <li><strong>Backend Development (Python &amp; Flask):</strong> Contributed to <strong>Python (Flask)</strong> REST APIs and an automated unstructured-data classification workflow backed by <strong>SQL</strong>, improving document categorization and retrieval for end users.</li>
+                        <li><strong>Workflow Automation:</strong> Automated recurring operational and reporting tasks using <strong>Python</strong> across global enterprise applications for an international energy-sector client, reducing manual team effort.</li>
+                        <li><strong>Progression &amp; Recognition:</strong> Promoted twice over nearly 5 years from System Engineer to Technology Analyst; awarded <strong>Most Valuable Player (MVP) twice (2019, 2021)</strong> and the <strong>Infosys Insta Award</strong> for delivery quality and automation.</li>
+                    </ul>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section>
-        <h3 class="section-header">Interests</h3>
-        <div class="info-grid">
-            <div class="info-item">
-                <i class="fa-solid fa-lightbulb"></i>
-                <h5>Competitive Programming</h5>
-                <p>Active participant in coding contests within the organisation to sharpen algorithms and problem-solving skills.</p>
+        <section>
+            <h3 class="section-header">Certifications</h3>
+            <div class="cert-grid">
+                <div class="cert-item"><i class="fa-solid fa-certificate"></i><span>GitHub Certified: Agentic AI Developer</span></div>
+                <div class="cert-item"><i class="fa-solid fa-certificate"></i><span>GitHub Advanced Security</span></div>
+                <div class="cert-item"><i class="fa-solid fa-certificate"></i><span>GitHub Copilot</span></div>
+                <div class="cert-item"><i class="fa-solid fa-certificate"></i><span>Microsoft Azure Certified Developer</span></div>
+                <div class="cert-item"><i class="fa-solid fa-certificate"></i><span>Microsoft Azure Certified AI Practitioner</span></div>
+                <div class="cert-item"><i class="fa-solid fa-certificate"></i><span>Microsoft Certified Python Developer</span></div>
             </div>
-            <div class="info-item">
-                <i class="fa-solid fa-head-side-virus"></i>
-                <h5>Knowledge Sharing</h5>
-                <p>Frequently conduct knowledge-sharing sessions, simplifying advanced topics and fostering a culture of learning and collaboration.</p>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <section>
-        <h3 class="section-header">Key Achievements</h3>
-        <div class="info-grid">
-            <div class="info-item">
-                <i class="fa-solid fa-heart"></i>
-                <h5>Consistent Outstanding Performer at Amadeus</h5>
-                <p>Successfully led the project from India, collaborating closely with the team in Nice, France, to deliver all objectives on time and ensure seamless integration across international teams.</p>
+        <section>
+            <h3 class="section-header">Education</h3>
+            <div class="timeline-row">
+                <div class="timeline-date">08/2013 – 06/2017 <span>Guna, India</span></div>
+                <div class="timeline-track" aria-hidden="true"></div>
+                <div class="timeline-content">
+                    <h4>B.Tech in Computer Science &amp; Engineering</h4>
+                    <div class="org-edu">Jaypee University of Engineering and Technology</div>
+                </div>
             </div>
-            <div class="info-item">
-                <i class="fa-solid fa-award"></i>
-                <h5>Employee of the Quarter Award at Amadeus</h5>
-                <p>Successfully architected and deployed security microservices in Azure Cloud, integrating a diverse set of technologies to deliver a robust and scalable solution.</p>
-            </div>
-            <div class="info-item">
-                <i class="fa-solid fa-medal"></i>
-                <h5>Most Valuable Player Award 2021 (Infosys)</h5>
-                <p>Awarded for quick and quality delivery of product</p>
-            </div>
-            <div class="info-item">
-                <i class="fa-solid fa-bolt"></i>
-                <h5>Most Valuable Player Award 2019 (Infosys)</h5>
-                <p>Awarded for quick learning and Implementation of product independently</p>
-            </div>
-        </div>
-    </section>
-
-    <section>
-        <h3 class="section-header">Certifications</h3>
-        <div class="cert-grid">
-            <div class="cert-item">GitHub Advanced Security</div>
-            <div class="cert-item">GitHub Copilot</div>
-            <div class="cert-item">Microsoft Azure Certified Developer</div>
-            <div class="cert-item">Microsoft Azure Certified AI Practitioner</div>
-            <div class="cert-item">Microsoft Certified Python Developer</div>
-            <div class="cert-item">SAFe 5 (Scaled Agile Framework) - Practitioner</div>
-        </div>
-    </section>
-
-    <section>
-        <h3 class="section-header">Projects</h3>
-        <div class="project-block">
-            <h4 class="project-title">Enterprise Secure Development Lifecycle (SDL) Transformation</h4>
-            <div class="project-meta">
-                <span><i class="fa-regular fa-calendar"></i> 01/2024 - Present</span>
-                <span><i class="fa-solid fa-location-dot"></i> Amadeus</span>
-            </div>
-            <ul>
-                <li>Key contributor to a company-wide SDL initiative, integrating comprehensive security scanning—including <strong>SAST (Fortify)</strong>, <strong>DAST (Qualys)</strong>, <strong>SCA (BlackDuck)</strong>, <strong>Container Security (Prisma, RHACS)</strong>, and <strong>Secret Scanning</strong>—into developer workflows while tuning rules for low false positives.</li>
-                <li>Designed and developed modern Python microservices and APIs using <strong>FastAPI</strong> and <strong>Flask</strong>, implementing a dual virtual environment architecture for robust dependency management and near 100% code coverage with strict typing.</li>
-                <li>Automated end-to-end security scanning across <strong>CI/CD pipelines</strong> using secure-by-default templates and <strong>automated PR quality gates</strong>, preventing vulnerable code and vulnerable dependencies from reaching staging/production environments.</li>
-                <li>Pioneered <strong>GenAI-driven vulnerability triage and remediation</strong> using prompt engineering and <strong>RAG paradigms</strong>, delivering intelligent auto-prioritization and actionable remediation guidance directly to developers.</li>
-                <li>Deployed scalable, resilient security services across <strong>Azure Cloud</strong> and <strong>Kubernetes / OpenShift</strong>, leveraging containerized architectures, secure configurations, and secrets management for high availability.</li>
-            </ul>
-            <div class="project-skills">Skills: Python, FastAPI, Flask, DevSecOps (SAST, DAST, SCA), Secure CI/CD, Azure Cloud, Kubernetes, GenAI & RAG</div>
-        </div>
-
-        <div class="project-block">
-            <h4 class="project-title">Data-Driven Service Management & Priority Optimization Tool</h4>
-            <div class="project-meta">
-                <span><i class="fa-regular fa-calendar"></i> 03/2022 - 12/2023</span>
-                <span><i class="fa-solid fa-location-dot"></i> Amadeus</span>
-            </div>
-            <ul>
-                <li>Spearheaded the development of an advanced reporting tool for the company’s internal service management platform (similar to ServiceNow), transforming how managers and supervisors analyze and visualize ticket data (PTR, IR) with dynamic charts and histograms.</li>
-                <li>Engineered flexible data exploration features using Django, enabling users to apply complex filters, create custom groupings, and perform in-depth analysis across multiple ticket types.</li>
-                <li>Designed and implemented a Priority Score algorithm that intelligently ranked tickets based on SLA and organizational criteria, driving significant cost savings by enabling precise prioritization and optimized resource allocation.</li>
-                <li>Ensured robust, scalable deployments using Docker and modern DevOps tools, delivering a reliable and maintainable solution across environments.</li>
-            </ul>
-            <div class="project-skills">Skills: Python, Django, Django REST Framework, Docker, WebSocket</div>
-        </div>
-
-        <div class="project-block">
-            <h4 class="project-title">AI-Powered Documentation & DevSecOps Agent</h4>
-            <div class="project-meta">
-                <span><i class="fa-regular fa-calendar"></i> In Progress</span>
-                <span><i class="fa-solid fa-location-dot"></i> Personal Project</span>
-            </div>
-            <ul>
-                <li>Architecting a Retrieval-Augmented Generation (RAG) system using Python, LangChain, and ChromaDB to perform semantic searches over technical documentation.</li>
-                <li>Implementing text chunking and vector embeddings to optimize LLM context windows and reduce API token costs.</li>
-            </ul>
-            <div class="project-skills">Skills: Python, LangChain, Vector Databases, Prompt Engineering</div>
-        </div>
-    </section>
+        </section>
+    </main>
 
 </body>
 </html>
